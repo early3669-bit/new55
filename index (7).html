@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>منصة الكورسات</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: linear-gradient(135deg, #0f9b0f, #56ab2f); /* أخضر */
+    color: white;
+}
+
+header {
+    text-align: center;
+    padding: 20px;
+    background: rgba(0,0,0,0.3);
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    background: rgba(0,0,0,0.5);
+}
+
+nav a {
+    color: white;
+    padding: 10px 20px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    background: #2ecc71;
+    border-radius: 5px;
+}
+
+section {
+    display: none;
+    padding: 20px;
+}
+
+.active {
+    display: block;
+}
+
+/* جدول */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    color: black;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 10px;
+}
+
+th {
+    background: #27ae60;
+    color: white;
+}
+
+/* فورم */
+form {
+    max-width: 400px;
+    margin: auto;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+}
+
+button {
+    background: #27ae60;
+    border: none;
+    padding: 10px;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1e8449;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 15px;
+    background: rgba(0,0,0,0.5);
+    margin-top: 20px;
+}
+
+/* Responsive */
+@media(max-width:600px){
+    nav {
+        flex-direction: column;
+    }
+}
+</style>
+
+</head>
+<body>
+
+<header>
+    <h1>منظم كورسات شخصية </h1>
+</header>
+
+<nav>
+    <a href="#" onclick="showPage('home')">الرئيسية</a>
+    <a href="#" onclick="showPage('courses')">الكورسات</a>
+    <a href="#" onclick="showPage('add')">إضافة كورس</a>
+    <a href="#" onclick="showPage('contact')">تواصل</a>
+</nav>
+
+<section id="home" class="active">
+    <h2>الرئيسية</h2>
+    <p>مرحباً بك في منصة تعليم البرمجة 🚀</p>
+<p>بساعدك هذا الكورس التدريبي علي تحسن مهاراتك </p>
+</section>
+
+<section id="courses">
+    <h2>الكورسات</h2>
+    <table>
+        <tr>
+            <th>الكورس</th>
+            <th>المدرب</th>
+            <th>الساعات</th>
+        </tr>
+        <tr><td>HTML</td><td>بشمهندسه ايه</td><td>10</td></tr>
+        <tr><td>CSS</td><td>بشمهندس بيشوي</td><td>8</td></tr>
+        <tr><td>JavaScript</td><td>سارة</td><td>12</td></tr>
+        <tr><td>Python</td><td>عمر</td><td>15</td></tr>
+        <tr><td>Java</td><td>منى</td><td>20</td></tr>
+    </table>
+</section>
+
+<section id="add">
+    <h2>إضافة كورس</h2>
+    <form>
+        <input type="text" placeholder="اسم الكورس" required>
+        <input type="text" placeholder="اسم المدرب" required>
+        <input type="number" placeholder="عدد الساعات" required>
+        <textarea placeholder="ملاحظات"></textarea>
+        <button type="submit">إضافة</button>
+    </form>
+</section>
+
+<section id="contact">
+    <h2>تواصل معنا</h2>
+    <form>
+        <input type="text" placeholder="اسمك">
+        <input type="email" placeholder="البريد الإلكتروني">
+        <textarea placeholder="رسالتك"></textarea>
+        <button type="submit">إرسال</button>
+    </form>
+</section>
+
+<footer>
+    <p>© جميع الحقوق محفوظة - البشمهندس جرجس حسني</p>
+</footer>
+
+<script>
+function showPage(id) {
+    document.querySelectorAll("section").forEach(sec => {
+        sec.classList.remove("active");
+    });
+    document.getElementById(id).classList.add("active");
+}
+</script>
+
+</body>
+</html
